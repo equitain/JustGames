@@ -12,7 +12,7 @@
 :root[data-theme="dark"]{--bg:#0f1824;--panel:#1c2a3b;--ink:#e8eef6;--muted:#8da0b7;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(96vw,640px);margin:0 auto;padding:14px 0 28px}
+.wrap{zoom:var(--ui,1);width:min(calc(96vw / var(--ui,1)),640px);margin:0 auto;padding:14px 0 28px}
 h1{margin:0 0 4px;font-size:32px;font-weight:800;letter-spacing:-.03em}h2{margin:14px 0 8px;font-size:20px}
 p,.muted{color:var(--muted);font-size:14px;line-height:1.45;margin:4px 0}
 input[type=text]{font:inherit;padding:11px 12px;border-radius:8px;border:2px solid var(--panel);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
@@ -83,7 +83,7 @@ header.top{display:flex;justify-content:space-between;align-items:center}.gear{p
 .opp{cursor:zoom-in;transition:transform .15s}.opp:hover{transform:scale(1.18);position:relative;z-index:2}
 .dirb small{display:block;font-size:11px;text-align:center}
 #peek{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 60px);display:flex;justify-content:center;pointer-events:none;z-index:8}
-.pkb{background:var(--bg);border:3px solid var(--c);border-radius:12px;padding:10px 12px;max-width:min(94vw,540px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.pkb{background:var(--bg);border:3px solid var(--c);border-radius:12px;padding:10px 12px;zoom:var(--ui,1);max-width:min(calc(94vw / var(--ui,1)),540px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
 .pkb b{display:block;font-size:13px;margin-bottom:6px}
 .pc{display:flex;flex-wrap:wrap;gap:4px}
 .pc .c{width:38px;height:56px;font-size:14px;border-width:2px;border-radius:7px}
@@ -91,7 +91,7 @@ header.top{display:flex;justify-content:space-between;align-items:center}.gear{p
 .flipx .c,.flipx .stack i{animation:flipin .6s ease-out}
 @keyframes flipin{0%{transform:perspective(500px) rotateY(90deg);opacity:.2}100%{transform:none;opacity:1}}
 .c.jmp{outline:3px dashed var(--ink);outline-offset:2px}
-.swp{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto;width:min(86vw,300px)}
+.swp{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto;width:min(calc(86vw / var(--ui,1)),300px)}
 .swp button{display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--ink);border-left:6px solid var(--c)}.swp small{margin-left:auto;color:var(--muted)}
 .rl{position:relative;cursor:help;outline-offset:2px}
 .rl::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);width:max-content;max-width:min(280px,78vw);background:var(--ink);color:var(--bg);font:500 12.5px/1.4 Rubik,system-ui,sans-serif;text-align:left;padding:8px 10px;border-radius:8px;z-index:30;opacity:0;pointer-events:none;transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -99,8 +99,11 @@ header.top{display:flex;justify-content:space-between;align-items:center}.gear{p
 .chip{display:inline-block;background:var(--panel);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
 .sheet h3{margin:14px 0 4px}.sheet h3 small{font-weight:500;color:var(--muted)}
 .bcb{display:inline-block;background:#d7263d;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:4px}
+.turnb{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:6px 0 2px;border-radius:12px;background:var(--panel);border-left:8px solid var(--c);font-size:17px}
+.turnb b{flex:1}.turnb .dot{width:16px;height:16px;animation:pop .5s ease-out}
+.side{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);white-space:nowrap}.side.dk{background:#2b2050;color:#efe9ff}
 .noanim *{animation:none!important;transition:none!important}
-.sheet{background:var(--bg);border-radius:14px;padding:18px;width:min(92vw,380px);max-height:86vh;overflow:auto;box-sizing:border-box}
+.sheet{background:var(--bg);border-radius:14px;padding:18px;zoom:var(--ui,1);width:min(calc(92vw / var(--ui,1)),380px);max-height:calc(86vh / var(--ui,1));overflow:auto;box-sizing:border-box}
 .seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{flex:1;background:var(--panel);color:var(--ink);padding:9px 6px;font-size:14px}.seg button.on{background:var(--ink);color:var(--bg)}
 </style>
 </head>
@@ -116,6 +119,7 @@ const RULES={
  jump:['Jump-in','Hold a card identical to the top discard (same colour and same value)? Play it out of turn and play continues after you. Wilds can’t jump in.'],
  drawUntil:['Draw until you can play','When you draw, keep drawing until you get a card you can play. You may then play it or pass.'],
  blackCard:['Black card','If a card with the same number but a different colour is played, the next player may only play that number (any colour) or draw. After that, play returns to normal. Draw until you can play does not apply to this forced draw.'],
+ challenge:['Challenge','When a Wild +4 (Classic) or Wild Draw Color (Flip) is played, the next player may challenge it. If the player had a card of the previous colour, they draw 4 instead and the challenger carries on. If not, the challenger draws the penalty plus 2 more.'],
  nowild:['No Wild finish','You can’t go out on a Wild card. If a Wild is your last card, you must draw instead.'],
  wildSwap:['Wild swap','After playing a Wild and choosing its colour, you may swap hands with another player or skip the swap. No swap if the Wild was your last card.'],
  bot:['Bot speed','How long bots wait before each move.']};
@@ -126,6 +130,8 @@ const ck={get(k){const m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)
   set(k,v){try{document.cookie=k+'='+encodeURIComponent(v)+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}}};
 const me={name:ck.get('lastcard_name'),color:ck.get('lastcard_color')||SEATS[0]};
 let G=null,you=0,isHost=false,peer,hostConn,conns=[],pick=null,pickCol=null,bt,lastDir,lastSide,peekIdx=null,showSet=false;
+let ui=Math.min(1.6,Math.max(.8,+ck.get('lastcard_ui')||1)),lock=false;
+const applyUI=()=>document.documentElement.style.setProperty('--ui',ui);applyUI();
 let anim=ck.get('lastcard_anim')?ck.get('lastcard_anim')==='1':!(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 const applyAnim=()=>document.documentElement.classList.toggle('noanim',!anim);applyAnim();
 
@@ -163,7 +169,7 @@ function step(s,k=1){const n=G.players.length;while(k--){do{s=(s+G.dir+n)%n}whil
 function deal(){
   const cl=classic();
   G.players.forEach(p=>{p.hand=[];p.out=false;p.wild=0});
-  G.side=0;G.bc=null;G.nd=Math.ceil((G.players.length*7+30)/(cl?108:112));G.deck=mkDeck(G.nd,cl);
+  G.side=0;G.bc=null;G.chal=null;G.nd=Math.ceil((G.players.length*7+30)/(cl?108:112));G.deck=mkDeck(G.nd,cl);
   G.disc=[];G.order=[];G.dir=1;G.pend=false;G.rank=null;
   G.players.forEach(p=>give(p,7));
   let c=G.deck.pop();while(!/\d/.test(face(c,0)[1])){G.deck.unshift(c);c=G.deck.pop()}
@@ -176,6 +182,7 @@ function end(){
 function playCard(s,i,col,swap){
   const p=G.players[s],c=p.hand.splice(i,1)[0],n0=active().length,f=face(c),v=f[1];
   const pt=face(G.disc[G.disc.length-1]),pc=G.color,was=G.bc;G.bc=null;
+  const had=p.hand.some(h=>{const hf=face(h);return hf[0]!=='K'&&hf[0]===pc});
   const tr=!was&&!!G.opt&&!!G.opt.blackCard&&/^\d$/.test(v)&&pt[1]===v&&f[0]!==pc&&f[0]!=='K';
   G.disc.push(c);G.color=f[0]==='K'?col:f[0];G.pend=false;
   G.log=p.name+' played '+nm(f)+(f[0]==='K'?' → '+NAMES[col]:'');
@@ -190,10 +197,19 @@ function playCard(s,i,col,swap){
   if(v==='D')draw=classic()?2:1;
   if(v==='X')draw=2;if(v==='E')draw=5;if(v==='Q')draw=4;
   const nx=step(s);
+  if(G.opt&&G.opt.challenge&&!p.out&&(v==='Q'||v==='Z')){
+    G.chal={from:s,to:nx,kind:v,col,had,skip:keep?1:0};G.cur=nx;G.log+=' · '+G.players[nx].name+' may challenge';return}
   if(draw||v==='Z'){const t=G.players[nx];draw?give(t,draw):giveUntil(t,col);skip=keep?1:0}
   if(active().length<=G.losers){end();return}
   G.cur=v==='A'&&!p.out?s:skip?step(s,2):nx;
   if(tr){G.bc=v;G.log+=' · black card: next player may only play a '+v}
+}
+function resolveChal(yes){
+  const c=G.chal,o=G.players[c.from],t=G.players[c.to];G.chal=null;
+  if(yes&&c.had){give(o,4);G.cur=c.to;G.log=t.name+' challenged and won: '+o.name+' draws 4';return}
+  if(c.kind==='Z')giveUntil(t,c.col);else give(t,4);
+  if(yes){give(t,2);G.log=t.name+' challenged and lost: draws the penalty +2'}else G.log=t.name+' accepted the penalty';
+  G.cur=c.skip?step(c.to):c.to;
 }
 function drawCard(s){
   const p=G.players[s],du=G.opt&&G.opt.drawUntil&&!G.bc;let n=0;
@@ -205,7 +221,7 @@ function drawCard(s){
 // one rule gate used by the host, the UI and the bots
 function canPlay(s,j){
   const p=G.players[s],c=p&&p.hand[j];
-  if(!c||G.phase!=='play'||p.out)return false;
+  if(!c||G.phase!=='play'||p.out||G.chal)return false;
   const O=G.opt||{},f=face(c);
   if(O.nowild&&p.hand.length===1&&f[0]==='K')return false;
   if(G.cur===s)return ok(c)&&(!G.pend||j===p.hand.length-1);
@@ -217,6 +233,7 @@ function act(s,m){
     p.name=String(m.name||'Player').slice(0,14);
     if(!G.players.some((q,j)=>j!==s&&q.color===m.color))p.color=m.color;
   }else if(G.phase==='play'&&!p.out){
+    if(G.chal){if(s===G.chal.to&&(m.t==='challenge'||m.t==='accept'))resolveChal(m.t==='challenge');return}
     if(m.t==='play'){const c=p.hand[m.i];
       if(!c||!canPlay(s,m.i)||(face(c)[0]==='K'&&!(G.side?DC:LC).includes(m.color)))return;
       playCard(s,m.i,m.color,m.swap)}
@@ -225,6 +242,7 @@ function act(s,m){
   }
 }
 function botMove(s){
+  if(G.chal&&G.chal.to===s){act(s,{t:Math.random()<.3?'challenge':'accept'});return}
   const p=G.players[s],legal=(c,j)=>canPlay(s,j);
   let i=p.hand.findIndex((c,j)=>legal(c,j)&&face(c)[0]!=='K');if(i<0)i=p.hand.findIndex(legal);
   if(i>=0){const n={};p.hand.forEach(c=>{const f=face(c);if(f[0]!=='K')n[f[0]]=(n[f[0]]||0)+1});
@@ -252,16 +270,16 @@ function hostAct(m){
   else if(m.t==='bot'){for(let k=0;k<(m.n||1)&&G.players.length<MAXP;k++){addP('Bot '+(G.botN=(G.botN||0)+1),null,true);conns.push(null)}}
   else if(m.t==='nobots'&&G.phase==='lobby'){for(let i=G.players.length-1;i>0;i--)if(G.players[i].bot){G.players.splice(i,1);conns.splice(i,1)}G.losers=Math.max(1,Math.min(G.players.length-1,G.losers))}
   else if(m.t==='losers')G.losers=Math.max(1,Math.min(G.players.length-1,m.n));
-  else if(m.t==='opt'&&G.phase==='lobby'&&['first','again1v1','bot','mode','jump','drawUntil','blackCard','nowild','wildSwap'].includes(m.k))G.opt[m.k]=m.v;
+  else if(m.t==='opt'&&G.phase==='lobby'&&['first','again1v1','bot','mode','jump','drawUntil','blackCard','challenge','nowild','wildSwap'].includes(m.k))G.opt[m.k]=m.v;
   else if(m.t==='again'){G.phase='lobby';G.losers=Math.max(1,Math.min(G.players.length-1,G.losers))}
   else act(0,m);
   broadcast();
 }
-function send(m){isHost?hostAct(m):hostConn&&hostConn.open&&hostConn.send(m)}
+function send(m){if(isHost)hostAct(m);else if(hostConn&&hostConn.open){hostConn.send(m);if(m.t!=='me'){lock=true;setTimeout(()=>{lock=false},1500)}}}
 function startHost(){
   isHost=true;const code=Math.random().toString(36).slice(2,6).toUpperCase();
   peer=new Peer('lastcardhost-'+code);
-  peer.on('open',()=>{G={phase:'lobby',players:[],losers:1,code,opt:{mode:'flip',first:'top',again1v1:true,bot:900,jump:false,drawUntil:false,blackCard:false,nowild:false,wildSwap:false}};addP(me.name,me.color);conns=[null];broadcast()});
+  peer.on('open',()=>{G={phase:'lobby',players:[],losers:1,code,opt:{mode:'flip',first:'top',again1v1:true,bot:900,jump:false,drawUntil:false,blackCard:false,challenge:false,nowild:false,wildSwap:false}};addP(me.name,me.color);conns=[null];broadcast()});
   peer.on('connection',c=>{
     c.on('data',m=>{
       if(m.t==='join'){
@@ -280,7 +298,7 @@ function joinRoom(code){
   peer.on('open',()=>{
     hostConn=peer.connect('lastcardhost-'+code.toUpperCase().trim());
     hostConn.on('open',()=>hostConn.send({t:'join',name:me.name,color:me.color}));
-    hostConn.on('data',m=>{if(m.t==='state'){G=m.s;you=m.you;render()}else if(m.t==='full')toast('Room is full or already started')});
+    hostConn.on('data',m=>{if(m.t==='state'){G=m.s;you=m.you;lock=false;render()}else if(m.t==='full')toast('Room is full or already started')});
     hostConn.on('close',()=>toast('Disconnected from host'));
   });
   peer.on('error',e=>toast('Could not join: '+e.type));
@@ -295,7 +313,14 @@ const peekHtml=()=>{
 };
 const renderPeek=()=>{const e=$('#peek');if(e)e.innerHTML=peekHtml()};
 const sw=(taken)=>`<div class="sw">${SEATS.map(c=>`<button type="button" style="--c:${c}" class="${me.color===c?'on':''}" data-a="color" data-v="${c}" ${taken.includes(c)?'disabled':''} aria-label="Seat colour"></button>`).join('')}</div>`;
-function render(){document.documentElement.classList.toggle('flipped',!!G&&G.phase!=='lobby'&&G.side===1);view();modal();renderPeek()}
+let down=false,dirty=false,downAt=0;
+function render(){
+  if(down&&Date.now()-downAt<1500){dirty=true;return}
+  document.documentElement.classList.toggle('flipped',!!G&&G.phase!=='lobby'&&G.side===1);view();modal();renderPeek();
+}
+document.addEventListener('pointerdown',()=>{down=true;downAt=Date.now()},true);
+const pUp=()=>{if(!down)return;down=false;setTimeout(()=>{if(dirty){dirty=false;render()}},0)};
+document.addEventListener('pointerup',pUp,true);document.addEventListener('pointercancel',pUp,true);
 function view(){
   const app=$('#app');
   if(!G){
@@ -313,7 +338,7 @@ function view(){
     const link=location.origin+location.pathname+'?room='+G.code;
     app.innerHTML=`<h2>Room ${G.code}</h2><input type="text" readonly value="${esc(link)}" onclick="this.select()">
       <ul>${P.map((p,i)=>`<li style="--c:${p.color}"><span class="dot"></span><b>${esc(p.name)}</b>${i===you?'<small>you</small>':''}${p.bot?'<small>bot</small>':''}</li>`).join('')}</ul>
-      <div>${['mode','jump','drawUntil','blackCard','nowild','wildSwap'].filter(k=>k==='mode'||(G.opt||{})[k]).map(k=>`<span class="rl chip" tabindex="0" data-tip="${esc(RULES[k][1])}">${k==='mode'?((G.opt||{}).mode==='classic'?'Classic':'Flip'):RULES[k][0]}</span>`).join('')}</div>
+      <div>${['mode','jump','drawUntil','blackCard','challenge','nowild','wildSwap'].filter(k=>k==='mode'||(G.opt||{})[k]).map(k=>`<span class="rl chip" tabindex="0" data-tip="${esc(RULES[k][1])}">${k==='mode'?((G.opt||{}).mode==='classic'?'Classic':'Flip'):RULES[k][0]}</span>`).join('')}</div>
       <p>Pick your seat colour</p>${sw(P.filter((p,i)=>i!==you).map(p=>p.color))}
       ${isHost?`<h2 class="rl" tabindex="0" data-tip="The game ends when this many players are still holding cards. They lose; everyone else is ranked by finishing order.">Losers: <span id="lv">${G.losers}</span></h2>
         <input type="range" id="lz" min="1" max="${Math.max(1,P.length-1)}" value="${G.losers}" ${P.length<2?'disabled':''}>
@@ -330,15 +355,18 @@ function view(){
   const opps=[];for(let k=1;k<P.length;k++)opps.push((you+k)%P.length);
   const cp=m>7,ln=cp?0:Math.floor(m/3)||(m===2?1:0),tn=m-2*ln;
   const opp=i=>{const p=P[i];return `<div class="opp ${cp?'sm':''} ${G.cur===i?'turn':''} ${p.out?'done':''}" data-i="${i}" style="--c:${p.color}"><div class="stack">${p.hand.slice(0,cp?4:8).map(c=>`<i${fl?` style="--cc:${COL[bk(c)[0]]}"`:''}></i>`).join('')}</div><div class="nm"><span class="dot"></span><span class="t">${esc(p.name)}</span><small>${p.out?'#'+(G.order.indexOf(i)+1):p.hand.length}</small></div></div>`};
-  app.innerHTML=`<div class="board ${flp?'flipx':''}"><div class="bt">${opps.slice(ln,ln+tn).map(opp).join('')}</div>
+  const cp0=G.chal?P[G.chal.to]:P[G.cur];
+  const banner=`<div class="turnb" style="--c:${cp0?cp0.color:'transparent'}"><span class="dot"></span><b>${G.phase==='over'?'Game over':!cp0?'':(G.cur===you||(G.chal&&G.chal.to===you))?'Your turn':esc(cp0.name)+'’s turn'}</b>${fl?`<span class="side ${G.side?'dk':''}" title="${G.side?'Dark':'Light'} side is up">${G.side?'☾ Dark side':'☀ Light side'}</span>`:''}</div>`;
+  app.innerHTML=`${banner}<div class="board ${flp?'flipx':''}"><div class="bt">${opps.slice(ln,ln+tn).map(opp).join('')}</div>
     <div class="bl">${opps.slice(0,ln).map(opp).join('')}</div>
-    <div class="table ${rev?'shuf':''}"><div class="pile"><div class="c back"></div><div class="c back"></div><button class="c back" data-a="draw" type="button" ${myTurn&&!G.pend?'':'disabled'}><span>Draw</span></button></div>
+    <div class="table ${rev?'shuf':''}"><div class="pile"><div class="c back"></div><div class="c back"></div><button class="c back" data-a="draw" type="button" ${myTurn&&!G.pend&&!G.chal?'':'disabled'}><span>Draw</span></button></div>
       <div class="ring"><button class="c ${tf[0]==='K'?'k':''} ${G.side?'d':''}" style="--cc:${COL[tf[0]]}" disabled><span>${sym(tf)}</span></button>
-        <i style="--cc:${COL[G.color]}" title="Current colour"></i>${NAMES[G.color]}</div><div class="dirb" title="Direction">${G.dir===1?'⟳':'⟲'}${fl?`<small>${G.side?'Dark':'Light'}</small>`:''}</div></div>
+        <i style="--cc:${COL[G.color]}" title="Current colour"></i>${NAMES[G.color]}</div><div class="dirb" title="Direction">${G.dir===1?'⟳':'⟲'}</div></div>
     <div class="br">${opps.slice(ln+tn).map(opp).join('')}</div></div>
-    <p style="text-align:center">${esc(G.log||'')}${G.bc&&G.phase==='play'?`<br><span class="bcb">Black card: only a ${G.bc} can be played</span>`:''}<br><b>${G.phase==='over'?'Game over':mine.out?'You finished. Watching the rest.':myTurn?(G.pend?'Play the drawn card or pass.':'Your turn'):esc(P[G.cur].name)+'’s turn'+(hand.some((c,i)=>canPlay(you,i))?' · you can jump in':'')}</b></p>
+    <p style="text-align:center">${esc(G.log||'')}${G.bc&&G.phase==='play'?`<br><span class="bcb">Black card: only a ${G.bc} can be played</span>`:''}<br><b>${G.phase==='over'?'Game over':mine.out?'You finished. Watching the rest.':G.chal?(G.chal.to===you?'Challenge it, or accept the penalty?':esc(P[G.chal.to].name)+' is deciding…'):myTurn?(G.pend?'Play the drawn card or pass.':'Your turn'):esc(P[G.cur].name)+'’s turn'+(hand.some((c,i)=>canPlay(you,i))?' · you can jump in':'')}</b></p>
     <div class="mine ${myTurn?'turn':''} ${flp?'flipx':''}" style="--c:${mine.color}"><div class="hand">${hand.map((c,i)=>cardHtml(c,i,canPlay(you,i),!myTurn)).join('')}</div></div>
     ${myTurn&&G.pend?'<div class="row"><button data-a="pass" type="button" class="alt">Pass</button></div>':''}
+    ${G.chal&&G.chal.to===you?`<div class="row"><button data-a="challenge" type="button">Challenge</button><button data-a="accept" type="button" class="alt">Accept (draw ${G.chal.kind==='Z'?'until the colour':4})</button></div>`:''}
     ${pick!==null&&pickCol===null?`<div class="over"><h2>Choose a colour</h2><div class="pk">${(G.side?'PTOU':'RYGB').split('').map(c=>`<button style="--cc:${COL[c]}" data-a="pickc" data-v="${c}" type="button" aria-label="${NAMES[c]}"></button>`).join('')}</div><button class="alt" data-a="cancel" type="button">Cancel</button></div>`:''}
     ${pick!==null&&pickCol!==null?`<div class="over"><h2>Swap hands with…</h2><div class="swp">${P.map((q,i)=>i===you||q.out?'':`<button type="button" data-a="swap" data-v="${i}" style="--c:${q.color}"><span class="dot"></span>${esc(q.name)} <small>${q.hand.length} cards</small></button>`).join('')}<button class="alt" type="button" data-a="swap" data-v="-1">No swap</button></div><button class="alt" data-a="cancel" type="button">Cancel</button></div>`:''}
     ${G.phase==='over'?overHtml():''}`;
@@ -352,18 +380,19 @@ function modal(){
   const tf=k=>lbl(k)+seg(k,[['Off',false],['On',true]]);
   el.innerHTML=`<div class="over"><div class="sheet"><h2>Settings</h2>
     <p class="rl" tabindex="0" data-tip="Seat pulses, the reverse shuffle and the flip animation. Saved on this device only.">Animations (this device) <span aria-hidden="true">ⓘ</span></p><div class="seg"><button type="button" data-a="anim" data-v="1" class="${anim?'on':''}">On</button><button type="button" data-a="anim" data-v="0" class="${anim?'':'on'}">Off</button></div>
+    <p class="rl" tabindex="0" data-tip="Scales the whole interface on this device, from 80% to 160%. Applies when you let go of the slider. Saved on this device.">UI size: <span id="uv">${Math.round(ui*100)}%</span> <span aria-hidden="true">ⓘ</span></p><input type="range" id="uis" min="0.8" max="1.6" step="0.05" value="${ui}" style="width:100%">
     ${G?`<h3>Game rules ${can?'':'<small>(the host sets these in the lobby)</small>'}</h3>
     ${lbl('mode')}${seg('mode',[['Flip','flip'],['Classic','classic']])}
     ${lbl('first')}${seg('first',[['Top seat','top'],['Random','random']])}
     ${lbl('again1v1')}${seg('again1v1',[['On (standard)',true],['Off',false]])}
     <h3>House rules</h3>
-    ${tf('jump')}${tf('drawUntil')}${tf('blackCard')}${tf('nowild')}${tf('wildSwap')}
+    ${tf('jump')}${tf('drawUntil')}${tf('blackCard')}${tf('challenge')}${tf('nowild')}${tf('wildSwap')}
     ${lbl('bot')}${seg('bot',[['Slow',1500],['Normal',900],['Fast',400],['Turbo',150]])}`:''}
     <button type="button" data-a="setclose">Close</button></div></div>`;
 }
 function overHtml(){
   const P=G.players,fin=G.rank.length-G.nl,mx=Math.max(...P.map(p=>p.wild)),lucky=P.find(p=>p.wild===mx);
-  return `<div class="over"><h2>Final ranking</h2><ul style="width:min(90vw,380px)">${G.rank.map((s,k)=>{
+  return `<div class="over"><h2>Final ranking</h2><ul style="width:min(calc(90vw / var(--ui,1)),380px)">${G.rank.map((s,k)=>{
     const p=P[s],lose=k>=fin,t=lose?'Loser':k<3?['1st','2nd','3rd'][k]:(k+1)+'th';
     return `<li style="--c:${p.color}"><span class="dot"></span><b>${esc(p.name)}</b><span class="tag ${lose?'loser':''}">${t}</span></li>`}).join('')}</ul>
     <p>Luckiest: <b>${esc(lucky.name)}</b> with ${mx} wild card${mx===1?'':'s'} dealt or drawn</p>
@@ -377,14 +406,15 @@ document.addEventListener('click',e=>{
   if(peekIdx!==null){peekIdx=null;renderPeek()}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   const nm0=$('#nm');if(nm0)me.name=nm0.value.trim();
+  if(lock&&['card','draw','pass','pickc','swap','challenge','accept'].includes(a))return;
   if(a==='color'){me.color=v;ck.set('lastcard_color',v);if(G)send({t:'me',name:me.name,color:v});else render()}
   else if(a==='host'||a==='join'){
     me.name=me.name||'Player';ck.set('lastcard_name',me.name);toast('');
     if(a==='host')startHost();else{const c=$('#code').value;if(c)joinRoom(c)}
   }
   else if(a==='card'){const c=G.players[you].hand[+v];if(face(c)[0]==='K'){pick=+v;pickCol=null;render()}else send({t:'play',i:+v})}
-  else if(a==='pickc'){if(G.opt&&G.opt.wildSwap){pickCol=v;render()}else{send({t:'play',i:pick,color:v});pick=null}}
-  else if(a==='swap'){send({t:'play',i:pick,color:pickCol,swap:+v>=0?+v:undefined});pick=null;pickCol=null}
+  else if(a==='pickc'){if(G.opt&&G.opt.wildSwap){pickCol=v;render()}else{send({t:'play',i:pick,color:v});pick=null;render()}}
+  else if(a==='swap'){send({t:'play',i:pick,color:pickCol,swap:+v>=0?+v:undefined});pick=null;pickCol=null;render()}
   else if(a==='cancel'){pick=null;pickCol=null;render()}
   else if(a==='bot5')send({t:'bot',n:5});
   else if(a==='setopen'){showSet=true;render()}
@@ -393,8 +423,8 @@ document.addEventListener('click',e=>{
   else if(a==='opt'){const k=b.dataset.k;send({t:'opt',k,v:k==='bot'?+v:k==='first'||k==='mode'?v:v==='true'})}
   else send({t:a});
 });
-document.addEventListener('input',e=>{if(e.target.id==='lz')$('#lv').textContent=e.target.value});
-document.addEventListener('change',e=>{if(e.target.id==='lz')send({t:'losers',n:+e.target.value})});
+document.addEventListener('input',e=>{if(e.target.id==='lz')$('#lv').textContent=e.target.value;if(e.target.id==='uis')$('#uv').textContent=Math.round(e.target.value*100)+'%'});
+document.addEventListener('change',e=>{if(e.target.id==='lz')send({t:'losers',n:+e.target.value});if(e.target.id==='uis'){ui=+e.target.value;ck.set('lastcard_ui',ui);applyUI()}});
 render();
 </script>
 </body>
